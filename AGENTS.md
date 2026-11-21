@@ -161,6 +161,23 @@ projets qui le symlinkent — pas de copier-coller à répercuter.
   `python S3_ovh_ohlcv/fetch_data.py` → `Market_data/Base_data/`
   (options `--prefix`, `--dest`, `--list`). Détail et envoi de fichiers :
   skill `s3-ovh-ohlcv` du dépôt `Market_data`.
+- Sur le poste Tower4, les données de marché vivent dans `~/Tower4/Market_data/<marché>/`
+  (Kraken, Hyperliquid, Mexc, CME ; voir le `CLAUDE.md` de `Market_data`) et les moteurs les
+  lisent via `TRADING_DATA_DIR` ; `Base_data/` n'est que le cache plat du bucket sur les
+  postes distants.
+- Exportation vers le cloud (source pour Claude cloud) : par défaut dans ce bucket
+  `resodia-ohlcv` ; tout ce qui y est déposé est public. Gros CSV en un `.csv.gz` par
+  fichier (lisible par `pandas.read_csv`), petits fichiers en `.csv`.
+- La lecture publique est une ACL posée objet par objet, non héritée du bucket : un objet
+  envoyé sans option est privé (403). Toujours envoyer avec `--acl public-read`
+  (`aws s3 cp <fichier> s3://resodia-ohlcv/<clé> --acl public-read`), y compris pour un
+  réenvoi sur une clé existante. Les politiques de bucket sont indisponibles sur ce endpoint
+  (`GetBucketPolicy` et `PutBucketPolicy` répondent `NotImplemented`, essayé le 2026-11-21).
+- Après chaque envoi, vérifier la lecture anonyme (`curl` sur l'URL publique : HTTP 200,
+  contenu identique au fichier local) avant de déclarer l'export terminé. Écraser une clé
+  existante se confirme avec l'utilisateur.
+- Ces règles ne valent que pour `resodia-ohlcv` : ne jamais modifier l'ACL d'un objet d'un
+  autre bucket.
 - Aucune clé en lecture. Les clés d'écriture ne vont jamais dans un dépôt
   ni dans le dossier Trading (synchronisé) : profil dans `~/.aws/` du poste.
 
