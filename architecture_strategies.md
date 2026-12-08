@@ -114,12 +114,12 @@ Puis :
   coefficients et allocations (couche 4).
 - Chaque couche a son propre découpage IS / OOS ; un OOS n'est lu qu'une
   fois par objet évalué.
-- **Phase de démarrage** : sans base de référence, les critères de
-  validation ne peuvent pas être fixés à l'avance. La validation est
-  **discrétionnaire** (décision de Jérôme) mais **tracée** : décision et
-  justification consignées au changelog avant la lecture de l'OOS. Les
-  critères de validation par défaut seront fixés dans un second temps, une
-  fois une base de référence solide constituée.
+- **Validation discrétionnaire** : aucune valeur de critère de validation, de
+  rétention ou d'abandon n'est fixée à l'avance, et l'agent n'en propose pas.
+  La validation est dans tous les cas une décision de Jérôme, les mesures
+  étant des informations rapportées. La décision est **tracée** : journal des
+  essais, décision et justification consignées au changelog avant la lecture
+  de l'OOS.
 - Les ajustements des couches 3 et 4 restent de faible dimension : poids par
   couple en couche 3, un scalaire en couche 4.
 
@@ -272,11 +272,9 @@ de base dans `Ressources_master/` ; le moteur propmaster en paquet
    FVG).
 2. **Neutralisation des corrélations (couche 3)** : méthode au cas par cas,
    à généraliser si une méthode se dégage.
-3. **Critères de validation par défaut** : à fixer une fois la base de
-   référence constituée (§4).
-4. **Registres des masters et des portefeuilles** : un registre par master
+3. **Registres des masters et des portefeuilles** : un registre par master
    et par couche, emplacement : `Ressources_master/registres/` (qui contient déjà le
    registre des stratégies) ; à créer avec le premier master formalisé.
-5. **Protocole d'interface de stratégie et schéma de la table de base** : forme
+4. **Protocole d'interface de stratégie et schéma de la table de base** : forme
    exacte, à fixer avec l'orchestrateur minimal (refonte propmaster, étapes 2
    et 3).
